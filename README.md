@@ -154,3 +154,11 @@ npm run stats      # remeasure every number quoted above
 ```
 
 No runtime dependencies. TypeScript everywhere. MIT.
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/kurodoko/
+- 📝 記事: https://qiita.com/sen-ltd/items/70d928bb3f0d7ef4ada9
+- 📝 dev.to: https://dev.to/sendotltd/solving-kurodoko-whether-a-rule-looks-useless-depends-on-where-you-measure-it-3ob8
+<!-- /sen-publish:links -->
