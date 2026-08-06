@@ -1,0 +1,22 @@
+{
+  "name": "kurodoko",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kurodoko (Kuromasu) with four rule sets inside. A clue counts the white cells it can see in all four directions, itself included — so the natural variable is not the cell but the clue's four ray lengths, four bounded integers that must sum to k-1. That lifting turns a whole-board counting rule into ordinary interval propagation. Cross-checked against two independent brute-force counters that enumerate opposite halves of the problem. TypeScript, no runtime deps.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "generate": "vite-node tools/generate.mts",
+    "stats": "vite-node tools/stats.mts"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vite-node": "^2.1.5",
+    "vitest": "^2.1.5"
+  },
+  "license": "MIT"
+}

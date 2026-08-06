@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kurodoko — four bounded integers that must sum to k−1</title>
+    <meta
+      name="description"
+      content="Kurodoko (Kuromasu) in the browser with four rule sets inside. A clue counts the white cells it can see in all four directions, itself included, so the natural variable is not the cell but the clue's four ray lengths — four bounded integers summing to k−1, which turns a whole-board counting rule into ordinary interval propagation. Cross-checked against two independent brute-force counters that enumerate opposite halves of the problem."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Crect x='5' y='5' width='9' height='9' fill='%23e8eef4'/%3E%3Crect x='18' y='5' width='9' height='9' fill='%23050810'/%3E%3Crect x='5' y='18' width='9' height='9' fill='%23050810'/%3E%3Crect x='18' y='18' width='9' height='9' fill='%23f0b429'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Kuro<span>doko</span></h1>
+        <p class="sub">
+          Blacken some cells. A numbered cell is always white, and its number is
+          how many white cells it can <strong>see</strong> — itself, plus the
+          unbroken runs of white in all four directions, each stopping at the
+          first black cell or the edge. <strong>No two black cells touch</strong>,
+          and <strong>all the white cells form one connected group</strong>.
+          Click a cell to cycle black&nbsp;→&nbsp;white&nbsp;→&nbsp;blank.
+        </p>
+      </header>
+
+      <div id="wrap">
+        <div id="board" aria-label="kurodoko board"></div>
+      </div>
+
+      <div class="hud"><span id="status"></span></div>
+
+      <div class="controls">
+        <label
+          >Size
+          <select id="size">
+            <option value="6">6×6</option>
+            <option value="8" selected>8×8</option>
+            <option value="10">10×10</option>
+          </select>
+        </label>
+        <label
+          >Hint level
+          <select id="rules">
+            <option value="cells">cells — read each clue on its own</option>
+            <option value="rays" selected>rays — + the four-integer lifting</option>
+            <option value="connect">connect — + white stays in one piece</option>
+            <option value="probe">probe — + singleton consistency</option>
+          </select>
+        </label>
+        <button id="new">New board</button>
+        <button id="hint">Hint</button>
+        <button id="solve">Solve</button>
+        <button id="clear">Clear</button>
+      </div>
+
+      <section class="notes">
+        <h2>The variable is not the cell</h2>
+        <p>
+          A clue with number <em>k</em> says
+          <code>1 + up + right + down + left == k</code>, where each term is the
+          length of an unbroken white run with a hard geometric cap. Four
+          bounded integers summing to a constant is a shape a solver already
+          knows what to do with: a direction's run can be no shorter than the
+          total minus what the other three could contribute at their most
+          generous, and no longer than the total minus what they must contribute
+          at their meanest.
+        </p>
+        <p>
+          Tightening one direction pays out in cells. If the run is at least
+          <em>lo</em>, its first <em>lo</em> cells are white — and that is the
+          part which is safe. The mirror image is <strong>not</strong>: from
+          "this run is at most <em>hi</em>" it looks obvious that the cell at
+          <em>hi</em> must be black, and it is wrong, because the run can stop
+          short and leave that cell sitting harmlessly beyond the stopping
+          point. That unsound step survived until two brute-force counters
+          disagreed with a third.
+        </p>
+        <h2>Where you measure a rule decides whether it looks useless</h2>
+        <p>
+          Drop the connectivity rule from the strongest fixpoint and the share
+          of cells decided goes from 35% to 34% — on that evidence it is dead
+          weight. It is not. Measure the same rule inside singleton
+          consistency, where its job is to <em>refute an assumption</em> rather
+          than decide a cell outright, and it takes the solver from
+          <strong>8 of 25 boards finished to 25 of 25</strong>. Same
+          propagator, same boards, opposite verdict.
+        </p>
+        <h2>Adding a clue never changes the answer</h2>
+        <p>
+          A clue cell is just a white cell carrying a number, and it was white
+          already — so <strong>adding a clue cannot change the solution</strong>,
+          only remove rivals. That makes generation monotone and termination
+          free: paint a legal board, then keep adding clues until nothing else
+          solves it, and in the worst case every white cell becomes a clue.
+          Then run it backwards and drop every clue that turns out not to be
+          pulling its weight; the sweep removes 17–21% of them.
+        </p>
+        <p>
+          The previous puzzle in this series, Yajilin, has the opposite
+          character: there a clue cell sits <em>off</em> the loop, so every clue
+          you add changes the solution, and one whole half of the puzzle — the
+          routing — cannot be pinned by clues at all.
+        </p>
+      </section>
+
+      <footer>
+        <p>
+          Every board is cross-checked by two brute-force counters that
+          enumerate opposite halves of the problem — one walks the cells, the
+          other walks each clue's four ray lengths — plus a propagation-backed
+          counter and an independent validator.
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
